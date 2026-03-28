@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ION Hospital | AI Help Desk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/helpdesk.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">ION Hospital</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="live-queue.html">Live Queue</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="helpdesk.html">AI Help Desk</a></li>
+        </ul>
+        <button class="token-btn">Get Token</button>
+    </nav>
+
+    <!-- Helpdesk Section -->
+    <section class="helpdesk-section">
+        <div class="chat-container card">
+            <div class="chat-header">
+                <h2>ION Assistant</h2>
+                <p>Online & Ready to Help</p>
+            </div>
+            
+            <div class="chat-messages" id="chatArea">
+                <div class="message bot-message">
+                    Hello! I'm the ION Hospital virtual assistant. 
+                    <br><br>
+                    You can ask me about:
+                    <ul>
+                        <li>Getting a <b>token</b></li>
+                        <li>Finding a <b>doctor</b></li>
+                        <li>Checking the <b>queue</b></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="Type your message here..." autocomplete="off">
+                <button id="sendBtn" class="btn-primary">Send</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-container">
+        <p>&copy; 2026 ION Hospital. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/helpdesk.js"></script>
+</body>
+</html>

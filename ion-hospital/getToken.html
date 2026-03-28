@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get Token</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f3f4f6;
+      }
+
+      .token-login-ctnr {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 320px;
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .token-login-ctnr h2 {
+        text-align: center;
+      }
+
+      .token-login-ctnr input {
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+
+      .token-login-ctnr button {
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        background: #2563eb;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+      }
+
+      .token-login-ctnr button:hover {
+        background: #1d4ed8;
+      }
+
+      #tokenResult {
+        word-break: break-word;
+        font-size: 14px;
+        color: #111827;
+        background: #eef2ff;
+        padding: 10px;
+        border-radius: 6px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="token-login-ctnr">
+      <h2>Get Token</h2>
+
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+
+      <button onclick="getToken()">Get Token</button>
+
+      <div id="tokenResult"></div>
+    </div>
+
+    <script>
+      function getToken() {
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const tokenBox = document.getElementById("tokenResult");
+
+        if (username === "" || password === "") {
+          alert("Please fill all fields");
+          return;
+        }
+
+        // Fake token generation for demo
+        const token = btoa(username + ":" + password + ":" + Date.now());
+
+        tokenBox.style.display = "block";
+        tokenBox.innerHTML = "<strong>Token:</strong><br>" + token;
+      }
+    </script>
+  </body>
+</html>

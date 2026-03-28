@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ION Hospital | Our Doctors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/doctors.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">ION Hospital</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="live-queue.html">Live Queue</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="helpdesk.html">AI Help Desk</a></li>
+        </ul>
+        <button class="token-btn">Get Token</button>
+    </nav>
+
+    <!-- Doctors Section -->
+    <section class="doctors-section">
+        <div class="doctors-header">
+            <h1>Our Medical Specialists</h1>
+            <p>Find and book appointments with our experienced doctors.</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchDoctor" placeholder="Search doctor by name or specialty..." class="search-input">
+        </div>
+
+        <div class="doctor-container" id="doctorContainer">
+            <!-- Doctor cards populated by JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-container">
+        <p>&copy; 2026 ION Hospital. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/doctors.js"></script>
+</body>
+</html>

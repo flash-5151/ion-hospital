@@ -1,0 +1,8 @@
+[
+    { "id": 1, "name": "Dr. Arun Kumar", "dept": "Cardiology", "image": "images/doctor1.jpg" },
+    { "id": 2, "name": "Dr. Sneha Patel", "dept": "Pediatrics", "image": "images/doctor2.jpg" },
+    { "id": 3, "name": "Dr. Kiran Rao", "dept": "Orthopedics", "image": "images/doctor1.jpg" },
+    { "id": 4, "name": "Dr. Ananya Singh", "dept": "Neurology", "image": "images/doctor2.jpg" },
+    { "id": 5, "name": "Dr. Rajesh Sharma", "dept": "General Medicine", "image": "images/doctor1.jpg" },
+    { "id": 6, "name": "Dr. Meera Reddy", "dept": "Dermatology", "image": "images/doctor2.jpg" }
+]

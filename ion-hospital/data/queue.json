@@ -1,0 +1,8 @@
+[
+    { "token": "A101", "patient": "Ravi", "department": "Cardiology", "status": "Waiting" },
+    { "token": "A102", "patient": "Priya", "department": "Neurology", "status": "In Progress" },
+    { "token": "A103", "patient": "Amit", "department": "Orthopedics", "status": "Waiting" },
+    { "token": "B201", "patient": "Sita", "department": "Pediatrics", "status": "Waiting" },
+    { "token": "C304", "patient": "Rahul", "department": "General Medicine", "status": "Waiting" },
+    { "token": "D405", "patient": "Neha", "department": "Dermatology", "status": "Completed" }
+]
