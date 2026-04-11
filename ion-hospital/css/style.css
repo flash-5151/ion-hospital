@@ -20,39 +20,60 @@
   font-family: "Inter", "Roboto", sans-serif;
 }
 
+html {
+    /* Responsive base font size: min 14px, scaling up to 16px */
+    font-size: clamp(14px, 1vw + 10px, 16px);
+}
+
 body {
   background-color: var(--bg-color);
   color: var(--text-main);
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
-/* Navbar */
+/* Navbar (Mobile First) */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 5%;
+  padding: 12px 5%;
   background-color: var(--white);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
+  flex-wrap: wrap; /* allows nav links to drop down */
 }
 
 .logo {
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--primary-blue);
-  display: flex;
-  align-items: center;
-  gap: 8px;
   text-decoration: none;
+}
+
+/* Hamburger button */
+.hamburger {
+  display: block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-main);
+  padding: 4px;
 }
 
 .nav-links {
   list-style: none;
+  width: 100%;
+  display: none; /* hidden on mobile initially */
+  flex-direction: column;
+  gap: 15px;
+  padding: 15px 0;
+}
+
+.nav-links.nav-active {
   display: flex;
-  gap: 30px;
 }
 
 .nav-links li a {
@@ -60,6 +81,7 @@ body {
   color: var(--text-main);
   font-weight: 500;
   transition: color 0.3s ease;
+  display: block;
 }
 
 .nav-links li a:hover,
@@ -67,7 +89,23 @@ body {
   color: var(--primary-blue);
 }
 
-/* Buttons */
+.desktop-auth {
+  display: none; /* hidden on mobile initially */
+}
+
+.mobile-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.mobile-actions button {
+  width: auto;
+  padding: 8px 16px;
+  min-height: unset;
+}
+
+/* Base Buttons */
 button {
   cursor: pointer;
   font-weight: 600;
@@ -75,6 +113,8 @@ button {
   border: none;
   padding: 12px 24px;
   transition: all 0.3s ease;
+  min-height: 44px; /* touch target */
+  width: 100%;
 }
 
 .token-btn,
@@ -90,12 +130,11 @@ button {
   box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
 }
 
-.token-login-ctnr,
 a {
-  display: flex;
-  gap: 20px;
   text-decoration: none;
+  color: inherit;
 }
+
 .btn-secondary {
   background-color: var(--white);
   color: var(--primary-blue);
@@ -112,7 +151,8 @@ a {
   background-color: var(--white);
   border-radius: var(--border-radius);
   box-shadow: var(--card-shadow);
-  padding: 24px;
+  padding: 16px; /* smaller on mobile */
+  width: 100%;
 }
 
 /* Footer Container */
@@ -125,16 +165,200 @@ a {
   border-top: 1px solid #e2e8f0;
 }
 
-/* Mobile Responsiveness for Navbar */
-@media (max-width: 768px) {
+/* Desktop Navbar */
+@media (min-width: 769px) {
+  .hamburger {
+    display: none;
+  }
+  
   .navbar {
-    flex-direction: column;
-    gap: 15px;
+      flex-wrap: nowrap;
+      padding: 15px 5%;
   }
 
   .nav-links {
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    padding: 0;
+    gap: 30px;
   }
+
+  .mobile-actions {
+    display: none;
+  }
+
+  .mobile-signin {
+    display: none;
+  }
+
+  .desktop-auth {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    padding: 0;
+    gap: 20px;
+    align-items: center;
+  }
+
+  button {
+      width: auto;
+  }
+  
+  .card {
+     padding: 24px; 
+  }
+}
+
+/* User Profile Logo */
+.profile-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary-blue);
+  color: var(--white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.profile-logo:hover {
+  transform: scale(1.05);
+  background-color: var(--primary-blue-hover);
+}
+
+.profile-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background-color: var(--white);
+  box-shadow: var(--card-shadow);
+  border-radius: var(--border-radius);
+  min-width: 150px;
+  z-index: 1000;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.profile-dropdown.show {
+  display: flex;
+}
+
+.profile-dropdown a, 
+.profile-dropdown span {
+  padding: 12px 20px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: block;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown span:hover {
+  background-color: #f1f5f9;
+  color: var(--primary-blue);
+}
+
+/* Modern Queue List */
+.global-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.queue-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.queue-list-item:hover {
+  border-color: var(--primary-blue);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
+  transform: translateY(-2px);
+}
+
+.queue-list-item.is-user {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+
+.q-pos {
+  font-size: 24px;
+  font-weight: 700;
+  color: #94a3b8;
+  width: 60px;
+}
+
+.queue-list-item.is-user .q-pos {
+  color: var(--primary-blue);
+}
+
+.q-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.q-token {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+}
+
+.q-dept .badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.badge-cardiology { background: #fee2e2 !important; color: #b91c1c !important; }
+.badge-neurology { background: #e0e7ff !important; color: #4338ca !important; }
+.badge-orthopedics { background: #dcfce7 !important; color: #15803d !important; }
+.badge-pediatrics { background: #fef3c7 !important; color: #b45309 !important; }
+
+.q-wait {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.q-wait .wait-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.q-wait .wait-time {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f59e0b;
 }

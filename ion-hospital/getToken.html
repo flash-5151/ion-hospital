@@ -1,102 +1,122 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Get Token</title>
-
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Token - ION Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css">
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: Arial, sans-serif;
-      }
-
-      body {
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: #f3f4f6;
-      }
-
-      .token-login-ctnr {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        width: 320px;
-        padding: 30px;
-        background: white;
-        border-radius: 10px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      }
-
-      .token-login-ctnr h2 {
-        text-align: center;
-      }
-
-      .token-login-ctnr input {
-        padding: 12px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        font-size: 14px;
-      }
-
-      .token-login-ctnr button {
-        padding: 12px;
-        border: none;
-        border-radius: 6px;
-        background: #2563eb;
-        color: white;
-        font-size: 15px;
-        cursor: pointer;
-      }
-
-      .token-login-ctnr button:hover {
-        background: #1d4ed8;
-      }
-
-      #tokenResult {
-        word-break: break-word;
-        font-size: 14px;
-        color: #111827;
-        background: #eef2ff;
-        padding: 10px;
-        border-radius: 6px;
-        display: none;
-      }
+      .token-wrapper { display: flex; justify-content: center; align-items: center; min-height: 80vh; }
+      .token-box { width: 400px; background: #fff; padding: 35px 30px; border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; gap: 18px; }
+      .token-box h2 { text-align: center; color: #111827; }
+      .token-box p { text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 10px; }
+      .form-group { display: flex; flex-direction: column; gap: 8px; }
+      .form-group label { font-size: 14px; font-weight: 600; color: #334155; }
+      .token-box input, .token-box select { width: 100%; padding: 13px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; outline: none; transition: 0.2s; background: white;}
+      .token-box input:focus, .token-box select:focus { border-color: #0ea5e9; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15); }
+      .token-box button { padding: 13px; border: none; border-radius: 8px; background: #0ea5e9; color: white; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; margin-top: 10px; }
+      .token-box button:hover { background: #0284c7; }
+      #msg { text-align: center; font-size: 14px; font-weight: 500; min-height: 20px; }
+      .success { color: #16a34a; }
+      .error { color: #dc2626; }
     </style>
-  </head>
-  <body>
-    <div class="token-login-ctnr">
-      <h2>Get Token</h2>
+</head>
+<body>
+        <nav class="navbar">
+      <a href="index.html" class="logo">ION Hospital</a>
+      
+      <div class="mobile-actions">
+        <button class="token-btn"><a href="getToken.html">Get Token</a></button>
+        <button class="hamburger" aria-label="Menu" id="hamburgerBtn">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
 
-      <input type="text" id="username" placeholder="Username" />
-      <input type="password" id="password" placeholder="Password" />
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="live-queue.html">Live Queue</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="helpdesk.html">AI Help Desk</a></li>
+        <li class="mobile-signin"><a href="signin.html">Sign In / Profile</a></li>
+      </ul>
 
-      <button onclick="getToken()">Get Token</button>
-
-      <div id="tokenResult"></div>
+      <div class="desktop-auth">
+        <button class="token-btn"><a href="getToken.html">Get Token</a></button>
+        <button class="signIn"><a href="signin.html">Sign In</a></button>
+      </div>
+    </nav>
+    <div class="token-wrapper">
+      <div class="token-box">
+        <h2>Book Your Token</h2>
+        <p>Enter patient details to join the live queue</p>
+        <div class="form-group">
+            <label for="patientName">Patient Name</label>
+            <input type="text" placeholder="Full Name" id="patientName" required />
+        </div>
+        <div class="form-group">
+            <label for="department">Department</label>
+            <select id="department" required>
+                <option value="" disabled selected>Select Department</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="General Medicine">General Medicine</option>
+            </select>
+        </div>
+        <div id="msg"></div>
+        <button id="submitToken">Generate Token</button>
+      </div>
     </div>
-
+    <script src="js/app.js"></script>
     <script>
-      function getToken() {
-        const username = document.getElementById("username").value.trim();
-        const password = document.getElementById("password").value.trim();
-        const tokenBox = document.getElementById("tokenResult");
+      document.getElementById('submitToken').addEventListener('click', () => {
+          const patientName = document.getElementById('patientName').value.trim();
+          const department = document.getElementById('department').value;
+          const msg = document.getElementById('msg');
+          
+          if (!patientName || !department) {
+              msg.textContent = "Please fill all fields.";
+              msg.className = "error";
+              return;
+          }
+          
+          document.getElementById('submitToken').disabled = true;
+          document.getElementById('submitToken').textContent = "Processing...";
 
-        if (username === "" || password === "") {
-          alert("Please fill all fields");
-          return;
-        }
-
-        // Fake token generation for demo
-        const token = btoa(username + ":" + password + ":" + Date.now());
-
-        tokenBox.style.display = "block";
-        tokenBox.innerHTML = "<strong>Token:</strong><br>" + token;
-      }
+          fetch("http://localhost:8000/backend/api/get_token.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ patient_name: patientName, department: department })
+          })
+          .then(res => res.json())
+          .then(data => {
+              if (data.success) {
+                  msg.textContent = data.message;
+                  msg.className = "success";
+                  setTimeout(() => {
+                      window.location.href = "live-queue.html";
+                  }, 1500);
+              } else {
+                  msg.textContent = data.message;
+                  msg.className = "error";
+                  document.getElementById('submitToken').disabled = false;
+                  document.getElementById('submitToken').textContent = "Generate Token";
+              }
+          })
+          .catch(err => {
+              console.error(err);
+              msg.textContent = "Error communicating with server.";
+              msg.className = "error";
+              document.getElementById('submitToken').disabled = false;
+              document.getElementById('submitToken').textContent = "Generate Token";
+          });
+      });
     </script>
-  </body>
+</body>
 </html>

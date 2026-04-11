@@ -1,140 +1,164 @@
+/* css/home.css */
+
 /* Hero Section */
 .hero {
     height: 80vh;
-    min-height: 500px;
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('../images/hero.jpg') center/cover no-repeat;
+    background-size: cover;
+    background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     color: var(--white);
     padding: 0 5%;
+    transition: background-image 1s ease-in-out;
+}
+
+.hero-content {
+    max-width: 800px;
 }
 
 .hero-content h1 {
-    font-size: 3rem;
-    margin-bottom: 15px;
-    font-weight: 700;
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .hero-content p {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     margin-bottom: 30px;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+    opacity: 0.9;
 }
 
 .hero-buttons {
     display: flex;
-    gap: 15px;
+    gap: 20px;
     justify-content: center;
+}
+
+.hero-buttons a {
+    display: inline-block; /* Override the style.css dangerous flex rule */
 }
 
 /* Features Section */
-.features {
+.features, .how-it-works {
     padding: 80px 5%;
     text-align: center;
+    background-color: var(--bg-color);
 }
 
-.features h2 {
-    font-size: 2rem;
+.features h2, .how-it-works h2 {
+    font-size: 2.25rem;
+    margin-bottom: 50px;
     color: var(--text-main);
-    margin-bottom: 40px;
 }
 
 .feature-cards {
-    display: flex;
-    gap: 30px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.feature-cards .card {
-    flex: 1;
-    min-width: 250px;
-    max-width: 350px;
-    transition: transform 0.3s ease;
-}
-
-.feature-cards .card:hover {
-    transform: translateY(-5px);
-}
-
-.feature-cards h3 {
-    color: var(--primary-blue);
-    margin-bottom: 10px;
-    font-size: 1.25rem;
-}
-
-.feature-cards p {
-    color: var(--text-muted);
-}
-
-/* How It Works Section */
-.how-it-works {
-    padding: 80px 5%;
-    text-align: center;
-    background-color: var(--white);
-}
-
-.how-it-works h2 {
-    font-size: 2rem;
-    color: var(--text-main);
-    margin-bottom: 40px;
-}
-
-.steps-container {
-    display: flex;
-    gap: 30px;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
     max-width: 1200px;
     margin: 0 auto;
 }
 
+@media (min-width: 769px) {
+    .feature-cards {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+}
+
+.feature-cards .card {
+    padding: 40px 30px;
+    transition: transform 0.3s ease;
+}
+
+.feature-cards .card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-cards h3 {
+    margin-bottom: 15px;
+    color: var(--primary-blue);
+}
+
+/* How It Works Section */
+.steps-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (min-width: 769px) {
+    .steps-container {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+    }
+}
+
 .step-card {
-    flex: 1;
-    min-width: 250px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 30px 20px;
+    background: var(--white);
+    padding: 40px 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
     position: relative;
+    transition: transform 0.3s ease;
+}
+
+.step-card:hover {
+    transform: scale(1.02);
 }
 
 .step-number {
-    width: 60px;
-    height: 60px;
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
     background-color: var(--primary-blue);
     color: var(--white);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 1.2rem;
     box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);
 }
 
 .step-card h3 {
+    margin: 20px 0 15px 0;
     color: var(--text-main);
-    margin-bottom: 15px;
-    font-size: 1.2rem;
 }
 
 .step-card p {
     color: var(--text-muted);
 }
 
-/* Mobile Adjustments */
-@media (max-width: 768px) {
-    .hero-content h1 {
-        font-size: 2rem;
+/* Mobile First Hero */
+.hero {
+    height: 70vh;
+}
+.hero-content h1 {
+    font-size: 2.5rem;
+}
+.hero-buttons {
+    flex-direction: column;
+}
+
+/* Tablet & Desktop */
+@media (min-width: 769px) {
+    .hero {
+        height: 80vh;
     }
-    
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
     .hero-buttons {
-        flex-direction: column;
+        flex-direction: row;
     }
 }

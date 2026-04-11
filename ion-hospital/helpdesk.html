@@ -3,53 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ION Hospital | AI Help Desk</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>AI Help Desk | ION Hospital</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/helpdesk.css">
 </head>
-<body>
-    <!-- Navbar -->
-    <nav class="navbar">
-        <a href="index.html" class="logo">ION Hospital</a>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="live-queue.html">Live Queue</a></li>
-            <li><a href="doctors.html">Doctors</a></li>
-            <li><a href="helpdesk.html">AI Help Desk</a></li>
-        </ul>
-        <button class="token-btn">Get Token</button>
+<body class="helpdesk-page">
+        <nav class="navbar">
+      <a href="index.html" class="logo">ION Hospital</a>
+      
+      <div class="mobile-actions">
+        <button class="token-btn"><a href="getToken.html">Get Token</a></button>
+        <button class="hamburger" aria-label="Menu" id="hamburgerBtn">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="live-queue.html">Live Queue</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="helpdesk.html">AI Help Desk</a></li>
+        <li class="mobile-signin"><a href="signin.html">Sign In / Profile</a></li>
+      </ul>
+
+      <div class="desktop-auth">
+        <button class="token-btn"><a href="getToken.html">Get Token</a></button>
+        <button class="signIn"><a href="signin.html">Sign In</a></button>
+      </div>
     </nav>
 
-    <!-- Helpdesk Section -->
-    <section class="helpdesk-section">
-        <div class="chat-container card">
+    <main class="chat-wrapper">
+        <div class="chat-main card">
+            <!-- Chat Header -->
             <div class="chat-header">
-                <h2>ION Assistant</h2>
-                <p>Online & Ready to Help</p>
-            </div>
-            
-            <div class="chat-messages" id="chatArea">
-                <div class="message bot-message">
-                    Hello! I'm the ION Hospital virtual assistant. 
-                    <br><br>
-                    You can ask me about:
-                    <ul>
-                        <li>Getting a <b>token</b></li>
-                        <li>Finding a <b>doctor</b></li>
-                        <li>Checking the <b>queue</b></li>
-                    </ul>
+                <div class="bot-info">
+                    <div class="bot-avatar">AI</div>
+                    <div class="bot-status">
+                        <h3>ION Assistant</h3>
+                        <p><span>●</span> Ask anything about our services</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="chat-input-area">
-                <input type="text" id="userInput" placeholder="Type your message here..." autocomplete="off">
-                <button id="sendBtn" class="btn-primary">Send</button>
+            <!-- Messages Area -->
+            <div class="chat-messages" id="chatArea">
+                <div class="message bot-message">
+                    Hello! I'm your AI Assistant. How can I help you navigate ION Hospital today?
+                </div>
+            </div>
+
+            <!-- Quick Actions
+            <div class="quick-actions">
+                <button class="action-chip" data-query="How do I get a token?">Get a Token</button>
+                <button class="action-chip" data-query="How many specialists are available?">View Doctors</button>
+                <button class="action-chip" data-query="What is the current queue status?">Check Queue</button>
+                <button class="action-chip" data-query="What are the hospital timings?">Hospital Hours</button>
+                <button class="action-chip" data-query="Is there an emergency number?">Emergency Info</button>
+            </div> -->
+
+            <!-- Input Area -->
+            <div class="chat-input-wrapper">
+                <div class="input-container">
+                    <input type="text" id="userInput" placeholder="Type your question..." autocomplete="off">
+                    <button id="sendBtn">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
             </div>
         </div>
-    </section>
+    </main>
 
-    <!-- Footer -->
     <footer class="footer-container">
         <p>&copy; 2026 ION Hospital. All rights reserved.</p>
     </footer>

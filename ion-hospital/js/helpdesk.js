@@ -2,59 +2,103 @@ document.addEventListener("DOMContentLoaded", () => {
     const chatArea = document.getElementById("chatArea");
     const userInput = document.getElementById("userInput");
     const sendBtn = document.getElementById("sendBtn");
+    const actionChips = document.querySelectorAll(".action-chip");
 
-    const responses = {
-        "token": "You can get a digital token from the 'Get Token' button in the navigation bar.",
-        "doctor": "Please visit the Doctors page to see all our available specialists.",
-        "queue": "Open the Live Queue page to check the waiting time and current token numbers.",
-        "hello": "Hello! How can I assist you with ION Hospital today?",
-        "hi": "Hi there! How can I help you?",
-        "default": "I am a simple assistant. Please try asking about 'token', 'doctor', or 'queue'."
-    };
-
-    function getReply(message) {
-        message = message.toLowerCase();
-
-        for (const [key, reply] of Object.entries(responses)) {
-            if (key !== "default" && message.includes(key)) {
-                return reply;
+    // Load History on Startup
+    async function loadHistory() {
+        try {
+            const res = await fetch('http://localhost:8000/backend/api/get_chat_history.php');
+            const data = await res.json();
+            if (data.success && data.data.history.length > 0) {
+                chatArea.innerHTML = ""; // Clear initial greeting
+                data.data.history.forEach(log => {
+                    appendMessage(log.user, true, false);
+                    appendMessage(log.bot, false, false);
+                });
+                scrollToBottom();
             }
+        } catch (err) {
+            console.error("Failed to load history", err);
         }
-        return responses.default;
     }
 
-    function appendMessage(text, isUser) {
+    function appendMessage(text, isUser, animate = true) {
         const msgDiv = document.createElement("div");
         msgDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
-        msgDiv.innerHTML = text; // simple text, securely append
+        if (!animate) msgDiv.style.animation = "none";
+        msgDiv.innerHTML = text;
         
         chatArea.appendChild(msgDiv);
+        scrollToBottom();
+    }
+
+    function showTypingIndicator() {
+        const indicator = document.createElement("div");
+        indicator.className = "message bot-message typing-container";
+        indicator.id = "typingIndicator";
+        indicator.innerHTML = `
+            <div class="typing-indicator">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+        `;
+        chatArea.appendChild(indicator);
+        scrollToBottom();
+    }
+
+    function removeTypingIndicator() {
+        const indicator = document.getElementById("typingIndicator");
+        if (indicator) indicator.remove();
+    }
+
+    function scrollToBottom() {
         chatArea.scrollTop = chatArea.scrollHeight;
     }
 
-    function handleSend() {
-        const text = userInput.value.trim();
+    async function handleSend(customText = null) {
+        const text = customText || userInput.value.trim();
         if (!text) return;
 
-        // User message
-        appendMessage(text.replace(/</g, "&lt;"), true); // Basic output sanitization
-        userInput.value = "";
+        if (!customText) userInput.value = "";
 
-        // Simulated bot thinking delay
-        setTimeout(() => {
-            const reply = getReply(text);
-            appendMessage(reply, false);
-        }, 600);
+        appendMessage(text.replace(/</g, "&lt;"), true);
+        showTypingIndicator();
+
+        try {
+            await new Promise(r => setTimeout(r, 600));
+
+            const response = await fetch('http://localhost:8000/backend/api/helpdesk.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query: text })
+            });
+            const data = await response.json();
+            
+            removeTypingIndicator();
+
+            if (data.success) {
+                appendMessage(data.data.reply, false);
+            } else {
+                appendMessage("I'm sorry, I encountered an issue. Please check if you are signed in.", false);
+            }
+        } catch (err) {
+            removeTypingIndicator();
+            appendMessage("I'm currently offline. Please try again later.", false);
+        }
     }
 
-    sendBtn.addEventListener("click", handleSend);
-
+    sendBtn.addEventListener("click", () => handleSend());
     userInput.addEventListener("keypress", (e) => {
-        if (e.key === "Enter") {
-            handleSend();
-        }
+        if (e.key === "Enter") handleSend();
     });
 
-    // Make input focused on load
+    actionChips.forEach(chip => {
+        chip.addEventListener("click", () => {
+            handleSend(chip.getAttribute("data-query"));
+        });
+    });
+
     userInput.focus();
+    loadHistory();
 });

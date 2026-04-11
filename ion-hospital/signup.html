@@ -19,7 +19,6 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        background: linear-gradient(135deg, #0f766e, #115e59);
       }
 
       .signup-box {
@@ -99,12 +98,18 @@
       <h2>Create Account</h2>
       <p>Sign up to get started</p>
 
-      <input type="text" placeholder="Username" />
-      <input type="email" placeholder="Email" />
-      <input type="password" placeholder="Password" />
-      <input type="password" placeholder="Confirm Password" />
+      <input type="text" placeholder="Username" id="signupUsername" />
+      <input type="email" placeholder="Email" id="signupEmail" />
+      <input type="password" placeholder="Password" id="signupPassword" />
+      <input
+        type="password"
+        placeholder="Confirm Password"
+        id="signupConfirmPassword"
+      />
 
-      <button>Create Account</button>
+      <button onclick="signUp()">Create Account</button>
+
+      <script src="js/Auth.js"></script>
 
       <div class="signin-link">
         Already have an account?

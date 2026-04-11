@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Profile - ION Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", sans-serif; }
+      body { height: 100vh; display: flex; flex-direction: column; background: #f8fafc; }
+      
+      .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background-color: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); }
+      .logo { font-size: 24px; font-weight: 700; color: #0ea5e9; text-decoration: none; }
+
+      .edit-container { flex: 1; display: flex; justify-content: center; align-items: center; }
+      .edit-box { width: 400px; background: #fff; padding: 35px 30px; border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; gap: 18px; }
+      .edit-box h2 { text-align: center; color: #111827; }
+      .edit-box p { text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 10px; }
+      
+      .form-group { display: flex; flex-direction: column; gap: 8px; }
+      .form-group label { font-size: 14px; font-weight: 600; color: #334155; }
+      .edit-box input { width: 100%; padding: 13px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; outline: none; transition: 0.2s; }
+      .edit-box input:focus { border-color: #0ea5e9; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15); }
+      
+      .edit-box button { padding: 13px; border: none; border-radius: 8px; background: #0ea5e9; color: white; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; margin-top: 10px; }
+      .edit-box button:hover { background: #0284c7; }
+      
+      #msg { text-align: center; font-size: 14px; font-weight: 500; min-height: 20px; }
+      .success { color: #16a34a; }
+      .error { color: #dc2626; }
+    </style>
+  </head>
+  <body>
+        <nav class="navbar">
+      <a href="index.html" class="logo">ION Hospital</a>
+      
+      <div class="mobile-actions">
+        <button class="token-btn"><a href="getToken.html">Get Token</a></button>
+        <button class="hamburger" aria-label="Menu" id="hamburgerBtn">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="live-queue.html">Live Queue</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="helpdesk.html">AI Help Desk</a></li>
+        <li class="mobile-signin"><a href="signin.html">Sign In / Profile</a></li>
+      </ul>
+
+      <div class="desktop-auth">
+        <button class="token-btn"><a href="getToken.html">Get Token</a></button>
+        <button class="signIn"><a href="signin.html">Sign In</a></button>
+      </div>
+    </nav>
+
+    <div class="edit-container">
+      <div class="edit-box">
+        <h2>Edit Profile</h2>
+        <p>Update your account details</p>
+        
+        <div class="form-group">
+            <label for="editUsername">Username</label>
+            <input type="text" placeholder="Username" id="editUsername" required />
+        </div>
+        <div class="form-group">
+            <label for="editEmail">Email</label>
+            <input type="email" placeholder="Email address" id="editEmail" required />
+        </div>
+        <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 10px 0;">
+        <div class="form-group">
+            <label for="editPassword">New Password</label>
+            <input type="password" placeholder="Leave blank to keep current" id="editPassword" />
+        </div>
+        <div class="form-group">
+            <label for="editConfirmPassword">Confirm New Password</label>
+            <input type="password" placeholder="Confirm your new password" id="editConfirmPassword" />
+        </div>
+
+        <div id="msg"></div>
+        <button id="saveBtn">Save Changes</button>
+      </div>
+    </div>
+    <script src="js/edit-profile.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

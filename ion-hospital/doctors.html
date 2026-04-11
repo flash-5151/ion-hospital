@@ -1,48 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ION Hospital | Our Doctors</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/doctors.css">
-</head>
-<body>
-    <!-- Navbar -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Doctors | ION Hospital</title>
+    <!-- Modern Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/doctors.css" />
+  </head>
+  <body>
     <nav class="navbar">
-        <a href="index.html" class="logo">ION Hospital</a>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="live-queue.html">Live Queue</a></li>
-            <li><a href="doctors.html">Doctors</a></li>
-            <li><a href="helpdesk.html">AI Help Desk</a></li>
-        </ul>
-        <button class="token-btn">Get Token</button>
+      <a href="index.html" class="logo">ION Hospital</a>
+
+      <div class="mobile-actions">
+        <button class="token-btn"><a href="getToken.html">Get Token</a></button>
+        <button class="hamburger" aria-label="Menu" id="hamburgerBtn">
+          <svg
+            viewBox="0 0 24 24"
+            width="28"
+            height="28"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"
+          >
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="live-queue.html">Live Queue</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="helpdesk.html">AI Help Desk</a></li>
+        <li class="mobile-signin">
+          <a href="signin.html">Sign In / Profile</a>
+        </li>
+      </ul>
+
+      <div class="desktop-auth">
+        <button class="token-btn"><a href="getToken.html">Get Token</a></button>
+        <button class="signIn"><a href="signin.html">Sign In</a></button>
+      </div>
     </nav>
 
-    <!-- Doctors Section -->
-    <section class="doctors-section">
-        <div class="doctors-header">
-            <h1>Our Medical Specialists</h1>
-            <p>Find and book appointments with our experienced doctors.</p>
+    <main class="doctors-page">
+      <!-- Hero Section -->
+      <header class="directory-hero">
+        <h1>Meet Our World-Class Specialists</h1>
+        <p>
+          Explore our directory of highly experienced medical professionals
+          dedicated to your well-being.
+        </p>
+      </header>
+
+      <!-- Filters Section -->
+      <section class="directory-controls">
+        <div class="search-wrapper">
+          <svg
+            class="search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="text"
+            id="doctorSearch"
+            placeholder="Search by name or specialization..."
+          />
         </div>
 
-        <div class="search-container">
-            <input type="text" id="searchDoctor" placeholder="Search doctor by name or specialty..." class="search-input">
-        </div>
+        <div class="filters-group">
+          <select id="deptFilter">
+            <option value="all">All Departments</option>
+            <option value="Cardiologist">Cardiology</option>
+            <option value="Neurologist">Neurology</option>
+            <option value="Pediatrician">Pediatrics</option>
+            <option value="Orthopedist">Orthopedics</option>
+          </select>
 
-        <div class="doctor-container" id="doctorContainer">
-            <!-- Doctor cards populated by JS -->
+          <select id="expFilter">
+            <option value="all">Any Experience</option>
+            <option value="5">5+ Years</option>
+            <option value="10">10+ Years</option>
+            <option value="15">15+ Years</option>
+          </select>
         </div>
-    </section>
+      </section>
 
-    <!-- Footer -->
+      <!-- Content Area -->
+      <section class="doctors-grid" id="doctorsGrid">
+        <!-- Populated by JS -->
+        <div class="loading-state">Loading specialist directory...</div>
+      </section>
+    </main>
+
+    <!-- Doctor Details Modal -->
+    <div id="doctorModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div id="modalBody">
+          <!-- Data populated by JS -->
+        </div>
+      </div>
+    </div>
+
     <footer class="footer-container">
-        <p>&copy; 2026 ION Hospital. All rights reserved.</p>
+      <p>&copy; 2026 ION Hospital. All rights reserved.</p>
     </footer>
 
     <script src="js/app.js"></script>
     <script src="js/doctors.js"></script>
-</body>
+  </body>
 </html>

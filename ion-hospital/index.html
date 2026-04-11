@@ -13,15 +13,29 @@
   </head>
   <body>
     <!-- Navbar -->
-    <nav class="navbar">
+        <nav class="navbar">
       <a href="index.html" class="logo">ION Hospital</a>
+      
+      <div class="mobile-actions">
+        <button class="token-btn"><a href="getToken.html">Get Token</a></button>
+        <button class="hamburger" aria-label="Menu" id="hamburgerBtn">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="live-queue.html">Live Queue</a></li>
         <li><a href="doctors.html">Doctors</a></li>
         <li><a href="helpdesk.html">AI Help Desk</a></li>
+        <li class="mobile-signin"><a href="signin.html">Sign In / Profile</a></li>
       </ul>
-      <div class="token-login-ctnr">
+
+      <div class="desktop-auth">
         <button class="token-btn"><a href="getToken.html">Get Token</a></button>
         <button class="signIn"><a href="signin.html">Sign In</a></button>
       </div>
@@ -33,12 +47,9 @@
         <h1>Smart Token Queue System</h1>
         <p>Book your token online and avoid long waiting times.</p>
         <div class="hero-buttons">
-          <button
-            class="btn-primary"
-            onclick="alert('Digital Token generation will be available soon!')"
+          <a href="getToken.html"
+            ><button class="btn-primary">Get Digital Token</button></a
           >
-            Get Digital Token
-          </button>
           <a href="live-queue.html"
             ><button class="btn-secondary">View Live Queue</button></a
           >

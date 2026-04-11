@@ -1,54 +1,67 @@
+// js/queue.js
+
 document.addEventListener("DOMContentLoaded", () => {
-    const queueBody = document.getElementById("queueBody");
-    const waitingCount = document.getElementById("waitingCount");
-    const refreshBtn = document.getElementById("refreshBtn");
+    const fetchQueueStats = () => {
+        fetch("http://localhost:8000/backend/api/queue.php")
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && data.data) {
+                    const queue = data.data;
 
-    // Function to fetch and render queue data
-    const loadQueueData = async () => {
-        try {
-            // Using dummy data file
-            const response = await fetch('data/queue.json');
-            if (!response.ok) {
-                throw new Error("Failed to fetch queue data");
-            }
-            const queueData = await response.json();
-            
-            // Clear current table
-            queueBody.innerHTML = '';
+                    if (queue.has_token) {
+                        document.getElementById('myTokenStatus').style.display = 'block';
+                        document.getElementById('noTokenStatus').style.display = 'none';
 
-            // Populate table
-            queueData.forEach(item => {
-                let statusClass = 'status-waiting';
-                if (item.status === 'In Progress') statusClass = 'status-progress';
-                if (item.status === 'Completed') statusClass = 'status-completed';
+                        document.getElementById('dispToken').textContent = queue.token_number;
+                        document.getElementById('dispDept').textContent = "Department: " + queue.department;
+                        document.getElementById('dispPos').textContent = "#" + queue.position;
+                        document.getElementById('dispEst').textContent = queue.estimated_time + " mins";
+                    } else {
+                        document.getElementById('myTokenStatus').style.display = 'none';
+                        document.getElementById('noTokenStatus').style.display = 'block';
+                    }
 
-                const row = `
-                    <tr>
-                        <td style="font-weight: 600;">${item.token}</td>
-                        <td>${item.patient}</td>
-                        <td>${item.department}</td>
-                        <td><span class="status-badge ${statusClass}">${item.status}</span></td>
-                    </tr>
-                `;
-                queueBody.innerHTML += row;
-            });
+                    if (queue.global_queue) {
+                        const tbody = document.getElementById('globalQueueBody');
+                        tbody.innerHTML = "";
+                        if (queue.global_queue.length === 0) {
+                            tbody.innerHTML = "<tr><td colspan='4' style='text-align:center;'>No tokens waiting</td></tr>";
+                        } else {
+                            queue.global_queue.forEach(item => {
+                                const div = document.createElement('div');
+                                div.className = 'queue-list-item';
+                                
+                                const isUser = queue.token_number && item.token_number === queue.token_number;
+                                if (isUser) {
+                                    div.classList.add('is-user');
+                                }
 
-            // Update stats
-            const waiting = queueData.filter(item => item.status === "Waiting");
-            waitingCount.textContent = waiting.length;
+                                const deptLower = item.department.toLowerCase().split(' ')[0];
+                                const badgeClass = `badge badge-${deptLower}`;
 
-        } catch (error) {
-            console.error("Error loading queue:", error);
-            queueBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:red;">Failed to load queue data. Ensure you are running a local server.</td></tr>`;
-        }
+                                div.innerHTML = `
+                                    <div class="q-pos">#${item.position}</div>
+                                    <div class="q-details">
+                                        <div class="q-token">${item.token_number} ${isUser ? '<span style="font-size:12px; color:var(--primary-blue); font-weight:bold;">(You)</span>' : ''}</div>
+                                        <div class="q-dept"><span class="${badgeClass}">${item.department}</span></div>
+                                    </div>
+                                    <div class="q-wait">
+                                        <span class="wait-label">Est. Wait</span>
+                                        <span class="wait-time">${item.wait_time}</span>
+                                    </div>
+                                `;
+                                tbody.appendChild(div);
+                            });
+                        }
+                    }
+                }
+            })
+            .catch(err => console.error("Error fetching live queue stats:", err));
     };
 
-    // Initial load
-    loadQueueData();
+    // Initial fetch
+    fetchQueueStats();
 
-    // Refresh button event
-    refreshBtn.addEventListener("click", () => {
-        queueBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Refreshing...</td></tr>`;
-        setTimeout(loadQueueData, 500); // Add a small delay for realistic feel
-    });
+    // Poll every 10 seconds
+    setInterval(fetchQueueStats, 10000);
 });
